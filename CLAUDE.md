@@ -51,3 +51,19 @@ Format: `type(scope): description`. Types: `feat`, `fix`, `docs`, `test`, `refac
 - Never write the diff engine or the reference tracer without me asking.
 - Ask before adding any new dependency, and pin exact versions.
 - Keep changes small and focused.
+
+## Engineering rules (always apply)
+
+Detailed rules live in `.claude/rules/`. Read and follow them on every task:
+
+@.claude/rules/architecture.md
+@.claude/rules/coding-standards.md
+@.claude/rules/security.md
+@.claude/rules/performance.md
+@.claude/rules/testing-and-quality.md
+
+`.claude/rules/frontend-components.md` loads automatically for UI files (reusable compound components, accessibility).
+
+Non-negotiables: security first (all external input is untrusted), reusable by default, performance-aware, feature-first folders, tests with every change. If a request conflicts with these rules, say so before proceeding.
+
+Helpers: `/review-standards` audits current changes, `/new-component <name>` scaffolds a reusable component, and the `security-reviewer` agent does a focused security pass.
