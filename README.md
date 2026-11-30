@@ -1,5 +1,12 @@
 # Breakmap
 
+![Node](https://img.shields.io/badge/node-%3E%3D24-339933?logo=nodedotjs&logoColor=white)
+![pnpm](https://img.shields.io/badge/pnpm-12-F69220?logo=pnpm&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Conventional Commits](https://img.shields.io/badge/commits-conventional-FE5196?logo=conventionalcommits&logoColor=white)
+
+**Know which React components break before you merge.**
+
 Breakmap detects breaking changes between two OpenAPI specs and shows which React components and hooks use the changed fields, before the code is merged. It ships as a CLI and (later) a GitHub Action.
 
 > Status: repository setup only. No feature code yet.
