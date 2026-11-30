@@ -1,0 +1,20 @@
+{
+  "name": "breakmap",
+  "version": "0.0.0",
+  "description": "Breakmap CLI: find which React components a breaking API change will break.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "bin": {
+    "breakmap": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@breakmap/core": "workspace:*"
+  }
+}
