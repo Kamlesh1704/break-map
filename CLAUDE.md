@@ -12,6 +12,8 @@ Pipeline: spec loader -> diff engine -> type mapper -> reference tracer -> impac
 packages/
   core/   @breakmap/core  pure library: all the logic
   cli/    breakmap        thin CLI on top of core (depends on core via workspace:*)
+docs/
+  BUILD-PLAN.md   the build plan and progress tracker
 ```
 
 Planned later (not created yet): `packages/action`, `packages/report-ui`, `apps/demo-app`, `fixtures/`.
@@ -44,6 +46,17 @@ Git hooks: pre-commit runs lint-staged (lint + format), commit-msg runs commitli
 ## Conventional commits
 
 Format: `type(scope): description`. Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`. Scopes: `core`, `cli`, `repo`. Example: `feat(core): detect likely renames`.
+
+## Build plan (read this first, every prompt)
+
+The step-by-step plan and our progress live in `docs/BUILD-PLAN.md`.
+
+- At the start of every prompt, read `docs/BUILD-PLAN.md` and check it against the repo (`git log`, `git status`, the code).
+- Begin your reply with one short line: the current phase, the last finished step, and the next step. Skip it only for trivial questions that have nothing to do with the build.
+- If the user's request is not the next step, do what they asked, then say how it fits the plan (or that it is off-plan).
+- When a step is finished and its "Done when" check passes, tick it in the plan and update "Where we are" in the same commit.
+- If the plan and reality disagree (a ticked step that is broken, or work done that is not in the plan), tell the user and fix the plan.
+- Steps marked 🔒 are core logic and 📦 need a new dependency. The rules below still apply to them: explain first, wait to be asked, ask before adding dependencies.
 
 ## Rules for Claude
 
